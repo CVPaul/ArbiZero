@@ -1,0 +1,54 @@
+{
+  "api": {
+    "base_url": "https://fapi.binance.com",
+    "timeout": 10,
+    "api_key_file": "auth/zhou.api.txt",
+    "secret_key_file": "auth/zhou.prv.txt"
+  },
+  "strategy": {
+    "min_profit_threshold": 0.001,
+    "max_position_size": 1000.0,
+    "check_interval": 5,
+    "trading_enabled": false,
+    "trading_mode": "test",
+    "base_currency": "USDC"
+  },
+  "orders": {
+    "order_type": "MARKET",
+    "time_in_force": "GTC",
+    "max_retry_attempts": 3,
+    "retry_delay": 1000
+  },
+  "risk_management": {
+    "max_daily_trades": 100,
+    "max_daily_loss": 100.0,
+    "emergency_stop_loss": 0.05,
+    "position_size_percentage": 0.1
+  },
+  "arbitrage_pairs": [
+    {
+      "name": "BTC_USDC",
+      "symbol1": "BTCUSDC",
+      "symbol2": "",
+      "price_diff_threshold": 0.002,
+      "trade_amount": 100.0,
+      "enabled": true,
+      "min_volume": 1000.0,
+      "strategy_type": "spot_futures"
+    }
+  ],
+  "logging": {
+    "level": "INFO",
+    "file": "logs/arbizero.log",
+    "max_file_size": 10485760,
+    "backup_count": 5,
+    "console_output": true
+  },
+  "notifications": {
+    "enabled": false,
+    "webhook_url": "",
+    "notify_on_trade": true,
+    "notify_on_error": true,
+    "notify_on_startup": true
+  }
+}
