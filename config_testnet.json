@@ -1,0 +1,68 @@
+{
+  "api": {
+    "base_url": "https://testnet.binancefuture.com",
+    "spot_base_url": "https://testnet.binance.vision",
+    "websocket_url": "wss://stream.binancefuture.com",
+    "spot_websocket_url": "wss://testnet.binance.vision",
+    "timeout": 10,
+    "api_key_file": "auth/zhou.api.txt",
+    "secret_key_file": "auth/zhou.prv.txt",
+    "testnet": true
+  },
+  "strategy": {
+    "min_profit_threshold": 0.002,
+    "max_position_size": 100.0,
+    "check_interval": 5,
+    "trading_enabled": true,
+    "trading_mode": "testnet",
+    "base_currency": "USDT"
+  },
+  "orders": {
+    "order_type": "LIMIT",
+    "time_in_force": "GTC",
+    "max_retry_attempts": 3,
+    "retry_delay": 1000
+  },
+  "risk_management": {
+    "max_daily_trades": 50,
+    "max_daily_loss": 50.0,
+    "emergency_stop_loss": 0.05,
+    "position_size_percentage": 0.05
+  },
+  "arbitrage_pairs": [
+    {
+      "name": "BTC_USDT_TEST",
+      "symbol1": "BTCUSDT",
+      "symbol2": "BTCUSDT_PERP",
+      "price_diff_threshold": 0.003,
+      "trade_amount": 50.0,
+      "enabled": true,
+      "min_volume": 500.0,
+      "strategy_type": "spot_futures"
+    },
+    {
+      "name": "ETH_USDT_TEST", 
+      "symbol1": "ETHUSDT",
+      "symbol2": "ETHUSDT_PERP",
+      "price_diff_threshold": 0.003,
+      "trade_amount": 30.0,
+      "enabled": true,
+      "min_volume": 300.0,
+      "strategy_type": "spot_futures"
+    }
+  ],
+  "logging": {
+    "level": "DEBUG",
+    "file": "logs/arbizero_testnet.log",
+    "max_file_size": 10485760,
+    "backup_count": 5,
+    "console_output": true
+  },
+  "notifications": {
+    "enabled": true,
+    "webhook_url": "",
+    "notify_on_trade": true,
+    "notify_on_error": true,
+    "notify_on_startup": true
+  }
+}

@@ -11,6 +11,10 @@ private:
     std::string api_key_;
     std::string secret_key_;
     std::string base_url_;
+    std::string spot_base_url_;
+    std::string websocket_url_;
+    std::string spot_websocket_url_;
+    bool is_testnet_;
     std::atomic<bool> connected_;
     std::unique_ptr<Logger> logger_;
     

@@ -43,6 +43,7 @@ set(STRATEGY_SOURCES
 
 set(MODULAR_SOURCES
     src/main_modular.cpp
+    src/config_manager.cpp
     ${FRAMEWORK_SOURCES}
     ${STRATEGY_SOURCES}
 )
@@ -56,6 +57,7 @@ add_executable(arbizero_modular ${MODULAR_SOURCES})
 # Create demo executable (simplified version)
 set(DEMO_SOURCES
     src/main_demo.cpp
+    src/config_manager.cpp
     ${FRAMEWORK_SOURCES}
     ${STRATEGY_SOURCES}
 )

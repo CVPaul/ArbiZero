@@ -66,9 +66,17 @@ bool ConfigManager::parseArbitragePairs() {
         config.min_volume = pair.get("min_volume", 1000.0).asDouble();
         config.strategy_type = pair.get("strategy_type", "spot_futures").asString();
         
-        if (config.name.empty() || config.symbol1.empty() || config.symbol2.empty()) {
-            std::cerr << "Warning: Skipping invalid arbitrage pair configuration" << std::endl;
+        if (config.name.empty() || config.symbol1.empty()) {
+            std::cerr << "Warning: Skipping invalid arbitrage pair configuration - missing name or symbol1" << std::endl;
             continue;
+        }
+        
+        // 对于现货期货套利，symbol2是可选的
+        if (config.strategy_type == "spot_futures" && config.symbol2.empty()) {
+            // 如果没有指定symbol2，使用symbol1加上后缀
+            if (config.symbol1.find("USDT") != std::string::npos) {
+                config.symbol2 = config.symbol1 + "_PERP";
+            }
         }
         
         arbitrage_pairs.push_back(config);
@@ -82,6 +90,10 @@ ApiConfig ConfigManager::getApiConfig() {
     ApiConfig config;
     const Json::Value& api = root["api"];
     config.base_url = api.get("base_url", "https://fapi.binance.com").asString();
+    config.spot_base_url = api.get("spot_base_url", "https://api.binance.com").asString();
+    config.websocket_url = api.get("websocket_url", "wss://fstream.binance.com").asString();
+    config.spot_websocket_url = api.get("spot_websocket_url", "wss://stream.binance.com").asString();
+    config.testnet = api.get("testnet", false).asBool();
     config.timeout = api.get("timeout", 10).asInt();
     config.api_key_file = api.get("api_key_file", "auth/zhou.api.txt").asString();
     config.secret_key_file = api.get("secret_key_file", "auth/zhou.prv.txt").asString();
@@ -261,6 +273,10 @@ void ConfigManager::printConfig() {
     
     ApiConfig api = getApiConfig();
     std::cout << "API Base URL: " << api.base_url << std::endl;
+    std::cout << "Spot Base URL: " << api.spot_base_url << std::endl;
+    std::cout << "WebSocket URL: " << api.websocket_url << std::endl;
+    std::cout << "Spot WebSocket URL: " << api.spot_websocket_url << std::endl;
+    std::cout << "Testnet Mode: " << (api.testnet ? "ENABLED" : "DISABLED") << std::endl;
     std::cout << "API Timeout: " << api.timeout << "s" << std::endl;
     
     StrategyConfig strategy = getStrategyConfig();

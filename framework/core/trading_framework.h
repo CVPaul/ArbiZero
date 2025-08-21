@@ -4,6 +4,7 @@
 #include "../order/order_manager.h"
 #include "../risk/risk_manager.h"
 #include "../logging/logger.h"
+#include "../../include/config_manager.h"
 #include <memory>
 #include <thread>
 #include <atomic>
@@ -15,6 +16,7 @@ private:
     std::unique_ptr<OrderManager> order_manager_;
     std::unique_ptr<RiskManager> risk_manager_;
     std::unique_ptr<Logger> logger_;
+    std::unique_ptr<ConfigManager> config_manager_;
     
     std::unique_ptr<IStrategy> strategy_;
     std::thread framework_thread_;

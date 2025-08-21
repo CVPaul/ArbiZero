@@ -279,34 +279,59 @@ void TradingFramework::handleAccountUpdate(const std::vector<Account>& accounts)
 }
 
 bool TradingFramework::loadConfiguration(const std::string& config_file) {
-    std::ifstream file(config_file);
-    if (!file.is_open()) {
-        std::cerr << "Failed to open config file: " << config_file << std::endl;
+    // 使用ConfigManager加载配置
+    config_manager_ = std::make_unique<ConfigManager>();
+    
+    if (!config_manager_->loadConfig(config_file)) {
+        std::cerr << "Failed to load config file: " << config_file << std::endl;
         return false;
     }
     
-    // 简化的配置加载 - 在实际实现中应该使用JSON解析库
-    config_["base_currency"] = "USDC";
-    config_["trading_mode"] = "test";
-    config_["min_profit_threshold"] = "0.001";
-    config_["max_position_size"] = "10000.0";
+    // 获取配置并设置内部配置map
+    auto strategy_config = config_manager_->getStrategyConfig();
+    config_["base_currency"] = "USDT";
+    config_["trading_mode"] = strategy_config.trading_mode;
+    config_["min_profit_threshold"] = std::to_string(strategy_config.min_profit_threshold);
+    config_["max_position_size"] = std::to_string(strategy_config.max_position_size);
     
     config_file_path_ = config_file;
+    
+    // 打印配置信息
+    config_manager_->printConfig();
     
     std::cout << "Configuration loaded from: " << config_file << std::endl;
     return true;
 }
 
 void TradingFramework::initializeComponents() {
+    // 获取日志配置
+    auto logging_config = config_manager_->getLoggingConfig();
+    
     // 初始化日志器
-    logger_ = std::make_unique<Logger>("logs/arbizero_modular.log", 
+    logger_ = std::make_unique<Logger>(logging_config.file, 
                                       "logs/trades.log", 
                                       LogLevel::INFO, 
-                                      true);
+                                      logging_config.console_output);
     
     // 初始化交易所连接器
     exchange_ = std::make_unique<BinanceConnector>(logger_.get());
-    exchange_->configure("{}"); // 空配置，应该从配置文件加载
+    
+    // 获取API配置并传递给连接器
+    auto api_config = config_manager_->getApiConfig();
+    std::string config_json;
+    if (api_config.testnet) {
+        config_json = R"({"testnet": true, "base_url": ")" + api_config.base_url + 
+                     R"(", "spot_base_url": ")" + api_config.spot_base_url + 
+                     R"(", "websocket_url": ")" + api_config.websocket_url + 
+                     R"(", "spot_websocket_url": ")" + api_config.spot_websocket_url + R"("})";
+    } else {
+        config_json = R"({"testnet": false, "base_url": ")" + api_config.base_url + 
+                     R"(", "spot_base_url": ")" + api_config.spot_base_url + 
+                     R"(", "websocket_url": ")" + api_config.websocket_url + 
+                     R"(", "spot_websocket_url": ")" + api_config.spot_websocket_url + R"("})";
+    }
+    
+    exchange_->configure(config_json);
     
     // 初始化订单管理器
     order_manager_ = std::make_unique<OrderManager>(exchange_.get(), logger_.get());

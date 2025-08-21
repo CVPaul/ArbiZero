@@ -8,6 +8,7 @@ BinanceConnector::BinanceConnector(Logger* logger)
     : logger_(logger)
     , connected_(false)
     , ws_running_(false)
+    , is_testnet_(false)
 {
 }
 
@@ -16,7 +17,14 @@ BinanceConnector::~BinanceConnector() {
 }
 
 bool BinanceConnector::connect() {
-    std::cout << "Connecting to Binance..." << std::endl;
+    if (is_testnet_) {
+        std::cout << "Connecting to Binance TESTNET..." << std::endl;
+        std::cout << "Futures API: " << base_url_ << std::endl;
+        std::cout << "Spot API: " << spot_base_url_ << std::endl;
+    } else {
+        std::cout << "Connecting to Binance PRODUCTION..." << std::endl;
+        std::cout << "API: " << base_url_ << std::endl;
+    }
     
     // 模拟连接过程
     std::this_thread::sleep_for(std::chrono::milliseconds(500));
@@ -28,7 +36,8 @@ bool BinanceConnector::connect() {
     ws_thread_ = std::thread(&BinanceConnector::websocketThread, this);
     
     if (logger_) {
-        logger_->logInfo("Connected to Binance");
+        std::string env = is_testnet_ ? "TESTNET" : "PRODUCTION";
+        logger_->logInfo("Connected to Binance " + env);
     }
     
     return true;
@@ -205,10 +214,33 @@ void BinanceConnector::setAccountUpdateCallback(std::function<void(const std::ve
 }
 
 void BinanceConnector::configure(const std::string& config_json) {
-    // 简化配置 - 在实际实现中应该解析JSON
+    // 在实际实现中应该解析JSON配置
+    // 这里简化处理，通过配置字符串判断是否为测试网
+    if (config_json.find("testnet") != std::string::npos && 
+        config_json.find("\"testnet\": true") != std::string::npos) {
+        // 币安期货测试网
+        base_url_ = "https://testnet.binancefuture.com";
+        spot_base_url_ = "https://testnet.binance.vision";
+        websocket_url_ = "wss://stream.binancefuture.com";
+        spot_websocket_url_ = "wss://testnet.binance.vision";
+        is_testnet_ = true;
+        
+        std::cout << "Configured for Binance TESTNET" << std::endl;
+        std::cout << "Futures API: " << base_url_ << std::endl;
+        std::cout << "Spot API: " << spot_base_url_ << std::endl;
+    } else {
+        // 生产环境
+        base_url_ = "https://fapi.binance.com";
+        spot_base_url_ = "https://api.binance.com";
+        websocket_url_ = "wss://fstream.binance.com";
+        spot_websocket_url_ = "wss://stream.binance.com";
+        is_testnet_ = false;
+        
+        std::cout << "Configured for Binance PRODUCTION" << std::endl;
+    }
+    
     api_key_ = "test_api_key";
     secret_key_ = "test_secret_key";
-    base_url_ = "https://fapi.binance.com";
 }
 
 void BinanceConnector::websocketThread() {

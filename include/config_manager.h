@@ -17,6 +17,10 @@ struct ArbitrageConfig {
 
 struct ApiConfig {
     std::string base_url;
+    std::string spot_base_url;
+    std::string websocket_url;
+    std::string spot_websocket_url;
+    bool testnet;
     int timeout;
     std::string api_key_file;
     std::string secret_key_file;
