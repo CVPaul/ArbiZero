@@ -121,8 +121,28 @@ void USDCMarketMakerStrategy::onAccountUpdate(const std::vector<Account>& accoun
         }
     }
     
-    framework_->logInfo("Account updated, USDC balance: " + 
-                       std::to_string(inventory_usdc_["USDC"]));
+    // 打印账户更新信息和当前价格信息
+    std::string account_info = "Account updated, USDC balance: " +
+                              std::to_string(inventory_usdc_["USDC"]);
+
+    // 添加其他非零余额资产信息
+    for (const auto& account : accounts) {
+        if (account.asset != "USDC" && account.free_balance > 0.001) {
+            account_info += ", " + account.asset + ": " + std::to_string(account.free_balance);
+            
+            // 添加对应的价格信息（如果有市场数据）
+            std::string symbol = account.asset + "USDC";
+            auto it = market_data_.find(symbol);
+            if (it != market_data_.end()) {
+                double mid_price = calculateMidPrice(it->second);
+                account_info += " @ " + std::to_string(mid_price);
+                // 计算资产价值
+                double asset_value = account.free_balance * mid_price;
+                account_info += " (value: " + std::to_string(asset_value) + " USDC)";
+            }
+        }
+    }
+    framework_->logInfo(account_info);
 }
 
 void USDCMarketMakerStrategy::configure(const std::string& config_json) {
