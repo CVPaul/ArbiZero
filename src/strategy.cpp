@@ -1,4 +1,4 @@
-#include "trading_strategy.h"
+#include "strategy.h"
 #include "utils.h"
 #include <iostream>
 #include <thread>

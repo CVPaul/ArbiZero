@@ -1,10 +1,10 @@
 #pragma once
-#include "framework_interface.h"
-#include "../exchange/exchange_connector.h"
+#include "interface.h"
+#include "../exchange/connector.h"
 #include "../order/order_manager.h"
 #include "../risk/risk_manager.h"
 #include "../logging/logger.h"
-#include "../../include/config_manager.h"
+#include "../../include/config.h"
 #include <memory>
 #include <thread>
 #include <atomic>

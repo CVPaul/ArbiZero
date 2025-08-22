@@ -3,7 +3,7 @@
 #include <vector>
 #include <map>
 #include <memory>
-#include "auth_manager.h"
+#include "auth.h"
 
 struct TickerPrice {
     std::string symbol;

@@ -1,4 +1,4 @@
-#include "auth_manager.h"
+#include "auth.h"
 #include "utils.h"
 #include <openssl/hmac.h>
 #include <openssl/sha.h>

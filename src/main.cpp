@@ -2,8 +2,8 @@
 #include <signal.h>
 #include <thread>
 #include <chrono>
-#include "trading_strategy.h"
-#include "binance_client.h"
+#include "strategy.h"
+#include "client.h"
 #include "utils.h"
 
 // Global strategy instance for signal handling

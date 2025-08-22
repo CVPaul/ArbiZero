@@ -1,5 +1,5 @@
 #pragma once
-#include "../core/framework_interface.h"
+#include "../core/interface.h"
 #include <unordered_map>
 #include <queue>
 #include <mutex>

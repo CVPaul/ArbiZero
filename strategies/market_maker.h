@@ -1,5 +1,5 @@
 #pragma once
-#include "../framework/core/framework_interface.h"
+#include "../framework/core/interface.h"
 #include <unordered_map>
 #include <vector>
 #include <string>

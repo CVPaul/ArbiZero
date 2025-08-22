@@ -1,5 +1,5 @@
-#include "trading_framework.h"
-#include "../exchange/binance_connector.h"
+#include "trading.h"
+#include "../exchange/binance.h"
 #include <iostream>
 #include <thread>
 #include <fstream>

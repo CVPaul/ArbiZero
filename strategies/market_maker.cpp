@@ -1,4 +1,4 @@
-#include "usdc_market_maker_strategy.h"
+#include "market_maker.h"
 #include <algorithm>
 #include <cmath>
 #include <chrono>

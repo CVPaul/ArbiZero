@@ -20,30 +20,30 @@ include_directories(${JSONCPP_INCLUDE_DIRS})
 # Legacy source files for original version
 set(LEGACY_SOURCES
     src/main.cpp
-    src/binance_client.cpp
-    src/auth_manager.cpp
-    src/trading_strategy.cpp
-    src/websocket_client.cpp
+    src/client.cpp
+    src/auth.cpp
+    src/strategy.cpp
+    src/websocket.cpp
     src/utils.cpp
-    src/config_manager.cpp
+    src/config.cpp
 )
 
 # Modular framework source files
 set(FRAMEWORK_SOURCES
-    framework/core/trading_framework.cpp
-    framework/exchange/binance_connector.cpp
+    framework/core/trading.cpp
+    framework/exchange/binance.cpp
     framework/order/order_manager.cpp
     framework/risk/risk_manager.cpp
     framework/logging/logger.cpp
 )
 
 set(STRATEGY_SOURCES
-    strategies/usdc_market_maker_strategy.cpp
+    strategies/market_maker.cpp
 )
 
 set(MODULAR_SOURCES
     src/main_modular.cpp
-    src/config_manager.cpp
+    src/config.cpp
     ${FRAMEWORK_SOURCES}
     ${STRATEGY_SOURCES}
 )
@@ -57,7 +57,7 @@ add_executable(arbizero_modular ${MODULAR_SOURCES})
 # Create demo executable (simplified version)
 set(DEMO_SOURCES
     src/main_demo.cpp
-    src/config_manager.cpp
+    src/config.cpp
     ${FRAMEWORK_SOURCES}
     ${STRATEGY_SOURCES}
 )

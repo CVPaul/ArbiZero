@@ -1,5 +1,5 @@
 #pragma once
-#include "exchange_connector.h"
+#include "connector.h"
 #include "../logging/logger.h"
 #include <memory>
 #include <thread>

@@ -3,8 +3,8 @@
 #include <signal.h>
 #include <thread>
 #include <chrono>
-#include "../framework/core/trading_framework.h"
-#include "../strategies/usdc_market_maker_strategy.h"
+#include "../framework/core/trading.h"
+#include "../strategies/market_maker.h"
 
 std::unique_ptr<TradingFramework> global_framework;
 

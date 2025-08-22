@@ -4,8 +4,8 @@
 #include <vector>
 #include <thread>
 #include <atomic>
-#include "binance_client.h"
-#include "config_manager.h"
+#include "client.h"
+#include "config.h"
 
 class TradingStrategy {
 private:
